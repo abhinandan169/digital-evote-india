@@ -11,7 +11,7 @@ Online Indian Voting System built with **React, TypeScript, and Tailwind CSS** o
 - **Course:** BCA Final Year Student
 - **Institution:** GL Bajaj Institute of Technology & Management
 - **Academic Year:** 2024–2027
-- **Email:** abhi.mybusiness8@gmail.com
+- **Email:** abhinandan1450@gmail.com
 
 ---
 

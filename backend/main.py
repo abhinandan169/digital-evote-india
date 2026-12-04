@@ -140,7 +140,7 @@ app = FastAPI(
     version="1.0.0",
     contact={
         "name": "Abhinandan Kumar (GL Bajaj Institute of Technology & Management)",
-        "email": "abhi.mybusiness8@gmail.com",
+        "email": "abhinandan1450@gmail.com",
     },
     docs_url="/docs",
     redoc_url="/redoc",
@@ -166,7 +166,7 @@ def root():
             "course": "BCA Final Year Student",
             "institution": "GL Bajaj Institute of Technology & Management",
             "academic_year": "2024-2027",
-            "email": "abhi.mybusiness8@gmail.com",
+            "email": "abhinandan1450@gmail.com",
         },
         "status": "RUNNING",
         "modules": [

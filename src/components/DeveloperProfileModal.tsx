@@ -99,10 +99,10 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                   <span>Email Address</span>
                 </div>
                 <a
-                  href="mailto:abhi.mybusiness8@gmail.com"
+                  href="mailto:abhinandan1450@gmail.com"
                   className="font-mono font-semibold text-blue-700 hover:underline text-sm"
                 >
-                  abhi.mybusiness8@gmail.com
+                  abhinandan1450@gmail.com
                 </a>
               </div>
               <div className="text-left sm:text-right">

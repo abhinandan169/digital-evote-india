@@ -590,10 +590,10 @@ export default function App() {
                 {lang === 'en' ? 'About Project & Developer' : 'प्रोजेक्ट व डेवलपर जानकारी'}
               </button>
               <a
-                href="mailto:abhi.mybusiness8@gmail.com"
+                href="mailto:abhinandan1450@gmail.com"
                 className="font-mono text-slate-300 hover:text-white"
               >
-                abhi.mybusiness8@gmail.com
+                abhinandan1450@gmail.com
               </a>
             </div>
           </div>
@@ -605,6 +605,12 @@ export default function App() {
             <div className="font-mono">
               Abhinandan Kumar · GLBITM BCA (2024–2027)
             </div>
+          </div>
+
+          <div className="text-center text-[11px] text-slate-400 bg-slate-900/60 border border-slate-800 rounded-lg px-3 py-2">
+            {lang === 'en'
+              ? 'Disclaimer: This project is developed strictly for educational and academic demonstration purposes only. It is not an official Election Commission of India or government voting portal.'
+              : 'अस्वीकरण: यह प्रोजेक्ट केवल शैक्षणिक एवं अकादमिक प्रदर्शन के उद्देश्य से बनाया गया है। यह भारत निर्वाचन आयोग या किसी सरकारी संस्था का आधिकारिक पोर्टल नहीं है।'}
           </div>
         </div>
       </footer>

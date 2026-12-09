@@ -314,7 +314,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
+    <div className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-slate-900 flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
       <Header
         currentTab={currentTab}
         onSelectTab={(tab) => {
@@ -331,14 +331,14 @@ export default function App() {
         onResetDemo={handleResetDemo}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6">
         {/* Voting Booth */}
         {currentTab === 'booth' && (
-          <div className="space-y-6">
+          <div className="space-y-5 sm:space-y-6">
             {votingStage === 'auth' && (
               <div className="relative rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm">
                 <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
-                  <div className="md:col-span-7 p-6 sm:p-8 flex flex-col justify-between space-y-4">
+                  <div className="md:col-span-7 p-4 sm:p-6 md:p-8 flex flex-col justify-between space-y-4">
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-700">
                         <span>
@@ -558,30 +558,30 @@ export default function App() {
       )}
 
       {/* Footer */}
-      <footer className="bg-[#0A192F] text-slate-400 text-xs border-t border-slate-800 mt-8 py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <footer className="bg-[#0A192F] text-slate-400 text-xs border-t border-slate-800 mt-8 py-6 sm:py-8">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-4">
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
-            <div className="flex items-center gap-3">
+            <div className="flex items-start sm:items-center gap-3">
               <img
                 src={sealImg}
                 alt="Emblem"
                 referrerPolicy="no-referrer"
-                className="w-8 h-8 rounded-full object-cover border border-amber-500/30"
+                className="w-8 h-8 rounded-full object-cover border border-amber-500/30 shrink-0"
                 onError={(e) => {
                   (e.target as HTMLElement).style.display = 'none';
                 }}
               />
-              <div>
+              <div className="min-w-0">
                 <div className="text-white font-bold text-sm">
                   Digital e-Vote Online Indian Voting System
                 </div>
-                <div className="text-[11px] text-slate-300 mt-0.5">
+                <div className="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
                   Developed by <span className="text-white font-semibold">Abhinandan Kumar</span> · BCA Final Year Student (2024–2027) · GL Bajaj Institute of Technology &amp; Management
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs">
               <button
                 type="button"
                 onClick={() => setIsDeveloperModalOpen(true)}
@@ -591,18 +591,18 @@ export default function App() {
               </button>
               <a
                 href="mailto:abhinandan1450@gmail.com"
-                className="font-mono text-slate-300 hover:text-white"
+                className="font-mono text-slate-300 hover:text-white break-all"
               >
                 abhinandan1450@gmail.com
               </a>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-slate-500">
             <div>
               Safe Online Voting · One Person One Vote · 7-Second VVPAT Paper Slip · Secret Receipt Check
             </div>
-            <div className="font-mono">
+            <div className="font-mono shrink-0">
               Abhinandan Kumar · GLBITM BCA (2024–2027)
             </div>
           </div>

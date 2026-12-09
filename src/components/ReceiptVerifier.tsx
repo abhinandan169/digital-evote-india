@@ -74,11 +74,11 @@ export const ReceiptVerifier: React.FC<ReceiptVerifierProps> = ({
   return (
     <div className="max-w-5xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-[#0A192F] text-white p-6 rounded-xl border border-slate-700 shadow-sm">
+      <div className="bg-[#0A192F] text-white p-4 sm:p-6 rounded-xl border border-slate-700 shadow-sm">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6 text-amber-400" />
-            <h2 className="text-lg font-bold">
+            <ShieldCheck className="w-6 h-6 text-amber-400 shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold">
               {lang === 'en' ? 'Check Your Vote Receipt' : 'अपनी वोट रसीद जांचें'}
             </h2>
           </div>
@@ -111,14 +111,14 @@ export const ReceiptVerifier: React.FC<ReceiptVerifierProps> = ({
       </div>
 
       {/* Search Form */}
-      <form onSubmit={handleSearch} className="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
+      <form onSubmit={handleSearch} className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm space-y-3">
         <label className="block text-xs font-semibold text-slate-800">
           {lang === 'en'
             ? 'Enter Receipt ID, Paper Slip Number (VVPAT), or Secret Code'
             : 'रसीद आईडी, पेपर पर्ची नंबर (VVPAT), या गुप्त कोड लिखें'}
         </label>
-        <div className="flex gap-2">
-          <div className="relative flex-1">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
@@ -130,7 +130,7 @@ export const ReceiptVerifier: React.FC<ReceiptVerifierProps> = ({
           </div>
           <button
             type="submit"
-            className="px-5 py-2 bg-[#0A2540] hover:bg-[#123963] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors whitespace-nowrap cursor-pointer"
+            className="w-full sm:w-auto px-5 py-2.5 sm:py-2 bg-[#0A2540] hover:bg-[#123963] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors whitespace-nowrap cursor-pointer"
           >
             {lang === 'en' ? 'Check Receipt' : 'रसीद जांचें'}
           </button>
@@ -208,27 +208,27 @@ export const ReceiptVerifier: React.FC<ReceiptVerifierProps> = ({
 
       {/* All Recorded Receipts Table */}
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-        <div className="bg-slate-50 px-5 py-3 border-b border-slate-200 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-blue-700" />
+        <div className="bg-slate-50 px-4 sm:px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <Database className="w-4 h-4 text-blue-700 shrink-0" />
             <h3 className="text-xs font-bold text-slate-800 tracking-wider uppercase">
               {lang === 'en' ? 'All Saved Vote Receipts (Candidate Hidden)' : 'सभी सुरक्षित वोट रसीदें'}
             </h3>
           </div>
-          <span className="text-xs text-slate-500 font-mono tabular-nums">
+          <span className="text-xs text-slate-500 font-mono tabular-nums shrink-0">
             {records.length} {lang === 'en' ? 'Votes Recorded' : 'दर्ज वोट'}
           </span>
         </div>
 
         {records.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-500">
+          <div className="p-6 sm:p-8 text-center text-xs text-slate-500">
             {lang === 'en'
               ? 'No votes have been cast in this session yet. Go to Voting Booth to cast your first vote.'
               : 'अभी तक इस सत्र में कोई वोट नहीं डाला गया है। मतदान केंद्र पर जाकर पहला वोट डालें।'}
           </div>
         ) : (
           <div className="divide-y divide-slate-100 overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full min-w-[620px] text-left text-xs">
               <thead className="bg-slate-50/50 text-slate-500 font-semibold border-b border-slate-200">
                 <tr>
                   <th className="py-2.5 px-4 font-mono">No.</th>

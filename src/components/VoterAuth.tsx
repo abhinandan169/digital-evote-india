@@ -148,16 +148,16 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
   return (
     <div className="max-w-2xl mx-auto bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
       {/* Header */}
-      <div className="bg-[#0A192F] px-6 py-4 text-white flex items-center justify-between border-b border-slate-700">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-blue-900/60 flex items-center justify-center border border-blue-400/30">
-            <Fingerprint className="w-6 h-6 text-amber-400" />
+      <div className="bg-[#0A192F] px-4 sm:px-6 py-4 text-white flex flex-wrap items-center justify-between gap-3 border-b border-slate-700">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg bg-blue-900/60 flex items-center justify-center border border-blue-400/30 shrink-0">
+            <Fingerprint className="w-5 h-5 sm:w-6 sm:h-6 text-amber-400" />
           </div>
-          <div>
-            <h2 className="text-base font-bold text-white">
+          <div className="min-w-0">
+            <h2 className="text-sm sm:text-base font-bold text-white">
               {lang === 'en' ? 'Voter Identity Check' : 'मतदाता पहचान जांच'}
             </h2>
-            <p className="text-xs text-slate-300">
+            <p className="text-[11px] sm:text-xs text-slate-300">
               {lang === 'en'
                 ? '3 Simple Steps: Voter ID + Mobile OTP + Live Camera Check'
                 : '3 आसान चरण: वोटर आईडी + मोबाइल ओटीपी + लाइव कैमरा जांच'}
@@ -166,7 +166,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
         </div>
 
         {/* Step Indicator */}
-        <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-slate-300">
+        <div className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-slate-300 shrink-0">
           <span className={step === 'aadhaar_epic' ? 'text-amber-400 font-bold' : ''}>
             1. Voter ID
           </span>
@@ -180,25 +180,25 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
       </div>
 
       {/* Selected Voter Bar */}
-      <div className="bg-slate-50 px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4 text-xs">
-        <div className="flex items-center gap-3">
+      <div className="bg-slate-50 px-4 sm:px-6 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-3 min-w-0">
           {voter.avatarUrl ? (
             <img
               src={voter.avatarUrl}
               alt={voter.name}
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-full object-cover border border-slate-300"
+              className="w-10 h-10 rounded-full object-cover border border-slate-300 shrink-0"
             />
           ) : (
-            <div className="w-10 h-10 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center font-bold text-slate-700">
+            <div className="w-10 h-10 rounded-full bg-slate-200 border border-slate-300 flex items-center justify-center font-bold text-slate-700 shrink-0">
               {voter.name.slice(0, 2).toUpperCase()}
             </div>
           )}
-          <div>
-            <div className="font-semibold text-slate-900 text-sm">
+          <div className="min-w-0">
+            <div className="font-semibold text-slate-900 text-sm truncate">
               {lang === 'en' ? voter.name : voter.nameHi}
             </div>
-            <div className="text-slate-500">
+            <div className="text-slate-500 break-words">
               Voter ID: <span className="font-mono font-medium text-slate-700">{voter.epicNumber}</span> ·{' '}
               {constituency.name} ({constituency.code}), {constituency.state}
             </div>
@@ -208,7 +208,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
         <button
           type="button"
           onClick={onSwitchVoter}
-          className="text-xs text-blue-700 hover:text-blue-900 font-medium underline underline-offset-2 cursor-pointer"
+          className="text-xs text-blue-700 hover:text-blue-900 font-medium underline underline-offset-2 cursor-pointer shrink-0"
         >
           {lang === 'en' ? 'Change Voter' : 'मतदाता बदलें'}
         </button>
@@ -216,7 +216,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
 
       {/* Error Message */}
       {errorMessage && (
-        <div className="m-6 mb-0 p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3 text-red-800 text-xs">
+        <div className="mx-4 sm:mx-6 mt-4 sm:mt-6 p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-3 text-red-800 text-xs">
           <AlertTriangle className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
           <div>{errorMessage}</div>
         </div>
@@ -224,7 +224,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
 
       {/* Step 1: Voter ID & Aadhaar */}
       {step === 'aadhaar_epic' && (
-        <form onSubmit={handleEpicAadhaarSubmit} className="p-6 space-y-5">
+        <form onSubmit={handleEpicAadhaarSubmit} className="p-4 sm:p-6 space-y-5">
           <div className="bg-blue-50/70 border border-blue-200 rounded-lg p-3.5 text-xs text-blue-900 leading-relaxed">
             <span className="font-semibold">
               {lang === 'en' ? 'Step 1: ' : 'चरण 1: '}
@@ -286,7 +286,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
 
       {/* Step 2: Mobile OTP */}
       {step === 'otp_verify' && (
-        <form onSubmit={handleVerifyOtp} className="p-6 space-y-5">
+        <form onSubmit={handleVerifyOtp} className="p-4 sm:p-6 space-y-5">
           <div className="text-center space-y-1">
             <h3 className="text-sm font-bold text-slate-900">
               {lang === 'en' ? 'Step 2: Enter Mobile OTP' : 'चरण 2: मोबाइल ओटीपी दर्ज करें'}
@@ -298,7 +298,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
             </p>
           </div>
 
-          <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center justify-between text-xs text-amber-900">
+          <div className="p-3 bg-amber-50 border border-amber-200 rounded-lg flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900">
             <div>
               <span className="font-semibold">
                 {lang === 'en' ? 'Test OTP Code: ' : 'टेस्ट ओटीपी कोड: '}
@@ -326,7 +326,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
               value={otpCode}
               onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, ''))}
               placeholder="••••••"
-              className="w-48 mx-auto block text-center tracking-[0.5em] text-xl font-mono px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none"
+              className="w-full max-w-[200px] mx-auto block text-center tracking-[0.45em] text-xl font-mono px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 focus:outline-none"
               required
               autoFocus
             />
@@ -353,17 +353,17 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
             </div>
           </div>
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => setStep('aadhaar_epic')}
-              className="w-1/3 py-2 px-3 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg cursor-pointer"
+              className="w-full sm:w-1/3 py-2.5 sm:py-2 px-3 border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-medium rounded-lg cursor-pointer"
             >
               {lang === 'en' ? 'Back' : 'वापस'}
             </button>
             <button
               type="submit"
-              className="w-2/3 py-2 px-4 bg-[#0A2540] hover:bg-[#123963] text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer"
+              className="w-full sm:w-2/3 py-2.5 sm:py-2 px-4 bg-[#0A2540] hover:bg-[#123963] text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer"
             >
               {lang === 'en' ? 'Verify OTP & Continue' : 'ओटीपी सत्यापित करें'}
             </button>
@@ -373,7 +373,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
 
       {/* Step 3: Live Camera Check */}
       {step === 'biometric_liveness' && (
-        <div className="p-6 space-y-4">
+        <div className="p-4 sm:p-6 space-y-4">
           <div className="text-center">
             <h3 className="text-sm font-bold text-slate-900">
               {lang === 'en' ? 'Step 3: Live Camera Face Check' : 'चरण 3: लाइव कैमरा चेहरा जांच'}
@@ -385,7 +385,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
             </p>
           </div>
 
-          <div className="relative w-64 h-64 mx-auto rounded-full overflow-hidden bg-slate-900 border-4 border-blue-500/80 shadow-inner flex items-center justify-center">
+          <div className="relative w-52 h-52 sm:w-64 sm:h-64 mx-auto rounded-full overflow-hidden bg-slate-900 border-4 border-blue-500/80 shadow-inner flex items-center justify-center">
             <video
               ref={videoRef}
               autoPlay
@@ -432,7 +432,7 @@ export const VoterAuth: React.FC<VoterAuthProps> = ({
 
       {/* Step 4: Verified */}
       {step === 'passed' && (
-        <div className="p-8 text-center space-y-4">
+        <div className="p-5 sm:p-8 text-center space-y-4">
           <div className="w-14 h-14 bg-emerald-100 border border-emerald-300 text-emerald-700 rounded-full flex items-center justify-center mx-auto">
             <CheckCircle2 className="w-8 h-8" />
           </div>

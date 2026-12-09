@@ -216,11 +216,11 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Top Banner */}
-      <div className="bg-[#0A192F] text-white p-6 rounded-xl border border-slate-700 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-        <div className="space-y-1">
+      <div className="bg-[#0A192F] text-white p-4 sm:p-6 rounded-xl border border-slate-700 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="space-y-1 min-w-0">
           <div className="flex items-center gap-2.5">
-            <CreditCard className="w-5 h-5 text-amber-400" />
-            <h2 className="text-lg font-bold tracking-tight">
+            <CreditCard className="w-5 h-5 text-amber-400 shrink-0" />
+            <h2 className="text-base sm:text-lg font-bold tracking-tight">
               {lang === 'en' ? 'Voter Services Portal' : 'मतदाता सेवा पोर्टल'}
             </h2>
           </div>
@@ -236,7 +236,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('form6')}
-            className={`px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'form6'
                 ? 'bg-[#007AFF] text-white'
                 : 'text-slate-300 hover:text-white'
@@ -247,7 +247,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('kyc')}
-            className={`px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'kyc'
                 ? 'bg-[#007AFF] text-white'
                 : 'text-slate-300 hover:text-white'
@@ -258,7 +258,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
           <button
             type="button"
             onClick={() => setSubTab('grievance')}
-            className={`px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
+            className={`px-2.5 sm:px-3 py-1.5 rounded-md font-medium transition-colors whitespace-nowrap cursor-pointer ${
               subTab === 'grievance'
                 ? 'bg-[#007AFF] text-white'
                 : 'text-slate-300 hover:text-white'
@@ -274,22 +274,22 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
       {/* Sub-Tab 1: New Voter Registration & Voter List */}
       {subTab === 'form6' && (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
             {/* Registration Form */}
             <form
               onSubmit={handleForm6Submit}
-              className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4"
+              className="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-4 sm:p-6 space-y-4"
             >
-              <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <UserPlus className="w-4 h-4 text-blue-700" />
+              <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 min-w-0">
+                  <UserPlus className="w-4 h-4 text-blue-700 shrink-0" />
                   <h3 className="text-sm font-bold text-slate-900">
                     {lang === 'en'
                       ? 'Form-6: New Voter Registration (Age 18+)'
                       : 'फॉर्म-6: नया मतदाता पंजीकरण (आयु 18+)'}
                   </h3>
                 </div>
-                <span className="text-[11px] font-mono text-slate-500">Min Age: 18 Years</span>
+                <span className="text-[11px] font-mono text-slate-500 shrink-0">Min Age: 18 Years</span>
               </div>
 
               {formError && (
@@ -395,7 +395,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-2 flex items-center justify-between gap-3">
+              <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="text-[11px] text-slate-500">
                   Age:{' '}
                   <strong className="font-mono tabular-nums text-slate-800">
@@ -404,7 +404,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
                 </span>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-lg bg-[#0A2540] hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-[#0A2540] hover:bg-slate-800 text-white text-xs font-semibold transition-colors cursor-pointer"
                 >
                   {lang === 'en'
                     ? 'Register & Create Voter ID Card'
@@ -414,8 +414,8 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
             </form>
 
             {/* Digital Voter ID Card Preview */}
-            <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 sm:p-6 space-y-4">
-              <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
+            <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-4 sm:p-6 space-y-4">
+              <div className="border-b border-slate-100 pb-3 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-bold text-slate-900">
                   {lang === 'en' ? 'Digital Voter ID Card' : 'डिजिटल वोटर आईडी कार्ड'}
                 </h3>
@@ -437,7 +437,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
                         <div className="w-1/3 bg-white" />
                         <div className="w-1/3 bg-[#138808]" />
                       </div>
-                      <div className="bg-[#0A192F] text-white px-4 py-2.5 flex items-center justify-between">
+                      <div className="bg-[#0A192F] text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                         <div>
                           <div className="text-[10px] uppercase tracking-wider text-amber-300 font-semibold">
                             Election Commission of India
@@ -547,7 +547,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
 
           {/* Registered Voter List Table */}
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="bg-slate-50 px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                   Registered Voter List ({voters.length} Voters)
@@ -570,7 +570,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[640px] text-left text-xs">
                 <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="py-2.5 px-4">Voter Name</th>
@@ -665,20 +665,20 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
           </div>
 
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Scale className="w-4 h-4 text-blue-700" />
+            <div className="bg-slate-50 px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <Scale className="w-4 h-4 text-blue-700 shrink-0" />
                 <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                   {kycConstituency.name} ({kycConstituency.code}) · Candidate Comparison
                 </h3>
               </div>
-              <span className="text-xs font-mono text-slate-500 tabular-nums">
+              <span className="text-xs font-mono text-slate-500 tabular-nums shrink-0">
                 {kycCandidates.length} Candidates
               </span>
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full min-w-[760px] text-left text-xs">
                 <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                   <tr>
                     <th className="py-3 px-4">Candidate &amp; Party</th>
@@ -843,7 +843,7 @@ export const VoterServicesPortal: React.FC<VoterServicesPortalProps> = ({
 
           {/* Complaint Status List */}
           <div className="lg:col-span-7 bg-white rounded-xl border border-slate-200 overflow-hidden">
-            <div className="bg-slate-50 px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+            <div className="bg-slate-50 px-4 sm:px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
                 Submitted Booth Complaints ({grievances.length})
               </h3>

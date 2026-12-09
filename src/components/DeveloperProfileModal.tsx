@@ -22,26 +22,28 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
   onClose,
 }) => {
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-xl overflow-hidden my-6">
+    <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-xl overflow-hidden my-2 sm:my-6">
         {/* Header */}
-        <div className="bg-[#0A192F] text-white p-6 flex items-start justify-between gap-4 border-b border-slate-800">
-          <div className="flex items-center gap-4">
+        <div className="bg-[#0A192F] text-white p-4 sm:p-6 flex items-start justify-between gap-3 sm:gap-4 border-b border-slate-800">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
             <img
               src={abhinandanPhoto}
               alt="Abhinandan Kumar"
               referrerPolicy="no-referrer"
-              className="w-16 h-16 rounded-xl object-cover border-2 border-amber-400/70 shrink-0"
+              className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl object-cover border-2 border-amber-400/70 shrink-0"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = 'none';
               }}
             />
-            <div>
-              <div className="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+            <div className="min-w-0">
+              <div className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-amber-300">
                 {lang === 'en' ? 'About This Project & Developer' : 'प्रोजेक्ट एवं डेवलपर परिचय'}
               </div>
-              <h2 className="text-xl font-bold tracking-tight mt-0.5">Abhinandan Kumar</h2>
-              <p className="text-xs text-slate-300 mt-0.5">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight mt-0.5 truncate">
+                Abhinandan Kumar
+              </h2>
+              <p className="text-[11px] sm:text-xs text-slate-300 mt-0.5">
                 BCA Final Year Student · GL Bajaj Institute of Technology &amp; Management
               </p>
             </div>
@@ -50,7 +52,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer shrink-0"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -58,7 +60,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
         </div>
 
         {/* Details */}
-        <div className="p-6 space-y-6 max-h-[78vh] overflow-y-auto">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 max-h-[80vh] overflow-y-auto">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-slate-500 font-medium">Project Name</div>
@@ -74,7 +76,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-slate-500 font-medium flex items-center gap-1.5">
-                <Building2 className="w-3.5 h-3.5 text-blue-700" />
+                <Building2 className="w-3.5 h-3.5 text-blue-700 shrink-0" />
                 <span>College / Institute</span>
               </div>
               <div className="font-semibold text-slate-900">
@@ -84,7 +86,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
 
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1">
               <div className="text-slate-500 font-medium flex items-center gap-1.5">
-                <Calendar className="w-3.5 h-3.5 text-blue-700" />
+                <Calendar className="w-3.5 h-3.5 text-blue-700 shrink-0" />
                 <span>Course &amp; Academic Year</span>
               </div>
               <div className="font-semibold text-slate-900 font-mono tabular-nums">
@@ -95,19 +97,19 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
             <div className="p-3.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1 sm:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <div className="text-slate-500 font-medium flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-blue-700" />
+                  <Mail className="w-3.5 h-3.5 text-blue-700 shrink-0" />
                   <span>Email Address</span>
                 </div>
                 <a
                   href="mailto:abhinandan1450@gmail.com"
-                  className="font-mono font-semibold text-blue-700 hover:underline text-sm"
+                  className="font-mono font-semibold text-blue-700 hover:underline text-sm break-all"
                 >
                   abhinandan1450@gmail.com
                 </a>
               </div>
               <div className="text-left sm:text-right">
                 <div className="text-slate-500 font-medium flex items-center sm:justify-end gap-1.5">
-                  <Code2 className="w-3.5 h-3.5 text-emerald-700" />
+                  <Code2 className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
                   <span>Technologies Used</span>
                 </div>
                 <div className="font-mono text-slate-800 font-semibold">
@@ -121,7 +123,7 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
           <div className="border border-slate-200 rounded-xl overflow-hidden">
             <div className="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-amber-600" />
+                <Award className="w-4 h-4 text-amber-600 shrink-0" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800">
                   Key Features Built in This Project
                 </h3>
@@ -167,14 +169,14 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex items-center justify-between text-xs">
+        <div className="bg-slate-50 px-4 sm:px-6 py-3 sm:py-3.5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
           <span className="text-slate-500">
             GL Bajaj Institute of Technology &amp; Management · Greater Noida
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer"
+            className="px-4 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold cursor-pointer shrink-0"
           >
             {lang === 'en' ? 'Close' : 'बंद करें'}
           </button>

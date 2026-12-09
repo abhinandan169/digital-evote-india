@@ -41,15 +41,15 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="h-full w-1/3 bg-[#138808]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 h-16">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-2 sm:gap-4 h-14 sm:h-16">
           {/* App title */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
             <img
               src={sealImg}
               alt="National Emblem"
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-full object-cover border border-amber-400/40"
+              className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border border-amber-400/40 shrink-0"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = 'none';
               }}
@@ -57,25 +57,25 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => onSelectTab('booth')}
-              className="text-left group cursor-pointer focus:outline-none"
+              className="text-left group cursor-pointer focus:outline-none min-w-0"
             >
-              <div className="text-base font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors whitespace-nowrap">
+              <div className="text-sm sm:text-base font-bold tracking-tight text-white group-hover:text-amber-300 transition-colors whitespace-nowrap">
                 {lang === 'en' ? 'Digital e-Vote' : 'डिजिटल ई-वोट'}
               </div>
-              <div className="text-[11px] text-slate-300 tracking-wider uppercase font-medium whitespace-nowrap">
+              <div className="hidden sm:block text-[10px] lg:text-[11px] text-slate-300 tracking-wider uppercase font-medium whitespace-nowrap">
                 {lang === 'en' ? 'Online Indian Voting System' : 'ऑनलाइन भारतीय मतदान प्रणाली'}
               </div>
             </button>
           </div>
 
           {/* Main navigation */}
-          <nav className="hidden xl:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-sm font-medium">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`whitespace-nowrap transition-colors py-1 cursor-pointer ${
+                className={`whitespace-nowrap shrink-0 transition-colors py-1 cursor-pointer ${
                   currentTab === item.id
                     ? 'text-amber-400 border-b-2 border-amber-400 font-semibold'
                     : 'text-slate-300 hover:text-white'
@@ -87,44 +87,47 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right actions */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={onOpenDeveloperModal}
-              className="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-amber-500/40 hover:border-amber-400 bg-amber-500/10 text-amber-300 transition-colors whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-md border border-amber-500/40 hover:border-amber-400 bg-amber-500/10 text-amber-300 transition-colors whitespace-nowrap cursor-pointer"
               title="About Project & Developer"
             >
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>{lang === 'en' ? 'About Project' : 'प्रोजेक्ट जानकारी'}</span>
+              <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">
+                {lang === 'en' ? 'About Project' : 'प्रोजेक्ट जानकारी'}
+              </span>
+              <span className="sm:hidden">{lang === 'en' ? 'About' : 'परिचय'}</span>
             </button>
 
             <button
               type="button"
               onClick={onToggleLang}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-md border border-slate-700 hover:border-slate-500 bg-slate-800/80 text-slate-200 transition-colors whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-medium rounded-md border border-slate-700 hover:border-slate-500 bg-slate-800/80 text-slate-200 transition-colors whitespace-nowrap cursor-pointer"
               title="Switch English / Hindi"
             >
-              <Languages className="w-3.5 h-3.5 text-amber-400" />
+              <Languages className="w-3.5 h-3.5 text-amber-400 shrink-0" />
               <span>{lang === 'en' ? 'हिन्दी' : 'English'}</span>
             </button>
 
             <button
               type="button"
               onClick={onOpenVoterModal}
-              className="flex items-center gap-2 px-3 py-1.5 text-xs font-medium rounded-md bg-[#1E3A8A] hover:bg-[#1d4ed8] border border-blue-400/40 text-white transition-colors whitespace-nowrap cursor-pointer"
+              className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-md bg-[#1E3A8A] hover:bg-[#1d4ed8] border border-blue-400/40 text-white transition-colors whitespace-nowrap cursor-pointer"
             >
               {activeVoter?.avatarUrl ? (
                 <img
                   src={activeVoter.avatarUrl}
                   alt={activeVoter.name}
                   referrerPolicy="no-referrer"
-                  className="w-5 h-5 rounded-full object-cover border border-amber-400/60 shrink-0"
+                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover border border-amber-400/60 shrink-0"
                   onError={(e) => {
                     (e.currentTarget as HTMLImageElement).style.display = 'none';
                   }}
                 />
               ) : (
-                <UserCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
               )}
               <span className="hidden md:inline">
                 {activeVoter ? activeVoter.name.split(' ')[0] : 'Select Voter'}
@@ -138,21 +141,22 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={onResetDemo}
               title="Reset All Votes"
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors cursor-pointer"
+              aria-label="Reset All Votes"
+              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors cursor-pointer shrink-0"
             >
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Mobile navigation */}
-        <div className="flex xl:hidden items-center gap-5 overflow-x-auto py-2 border-t border-slate-800 text-xs font-medium">
+        {/* Mobile & Tablet navigation */}
+        <div className="flex lg:hidden items-center gap-4 sm:gap-6 overflow-x-auto py-2 border-t border-slate-800 text-xs font-medium">
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`whitespace-nowrap py-1 px-1 transition-colors cursor-pointer ${
+              className={`whitespace-nowrap shrink-0 py-1 px-1 transition-colors cursor-pointer ${
                 currentTab === item.id
                   ? 'text-amber-400 border-b-2 border-amber-400 font-semibold'
                   : 'text-slate-300 hover:text-white'

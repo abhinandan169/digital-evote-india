@@ -1,6 +1,6 @@
 import React from 'react';
 import { AppTab, Language, Voter } from '../types/election';
-import { Languages, UserCheck, RefreshCw, GraduationCap } from 'lucide-react';
+import { Languages, UserCheck, RotateCcw, GraduationCap } from 'lucide-react';
 import sealImg from '../assets/images/vote_india_seal_1792680836206.jpg';
 
 interface HeaderProps {
@@ -9,7 +9,6 @@ interface HeaderProps {
   lang: Language;
   onToggleLang: () => void;
   activeVoter: Voter | null;
-  onOpenVoterModal: () => void;
   onOpenDeveloperModal: () => void;
   onResetDemo: () => void;
 }
@@ -20,7 +19,6 @@ export const Header: React.FC<HeaderProps> = ({
   lang,
   onToggleLang,
   activeVoter,
-  onOpenVoterModal,
   onOpenDeveloperModal,
   onResetDemo,
 }) => {
@@ -111,40 +109,54 @@ export const Header: React.FC<HeaderProps> = ({
               <span>{lang === 'en' ? 'हिन्दी' : 'English'}</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onOpenVoterModal}
-              className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-md bg-[#1E3A8A] hover:bg-[#1d4ed8] border border-blue-400/40 text-white transition-colors whitespace-nowrap cursor-pointer"
-            >
-              {activeVoter?.avatarUrl ? (
-                <img
-                  src={activeVoter.avatarUrl}
-                  alt={activeVoter.name}
-                  referrerPolicy="no-referrer"
-                  className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover border border-amber-400/60 shrink-0"
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = 'none';
-                  }}
-                />
-              ) : (
-                <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              )}
-              <span className="hidden md:inline">
-                {activeVoter ? activeVoter.name.split(' ')[0] : 'Select Voter'}
-              </span>
-              <span className="text-[10px] text-blue-200 font-mono">
-                {activeVoter ? (activeVoter.hasVoted ? '✓ Voted' : 'Not Voted') : ''}
-              </span>
-            </button>
+            {activeVoter ? (
+              <div
+                className="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium rounded-md bg-slate-800/90 border border-slate-600 text-white whitespace-nowrap"
+                title={`${activeVoter.name} (${activeVoter.epicNumber})`}
+              >
+                {activeVoter.avatarUrl ? (
+                  <img
+                    src={activeVoter.avatarUrl}
+                    alt={activeVoter.name}
+                    referrerPolicy="no-referrer"
+                    className="w-4 h-4 sm:w-5 sm:h-5 rounded-full object-cover object-top border border-amber-400/60 shrink-0"
+                  />
+                ) : (
+                  <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                )}
+                <span className="hidden md:inline">{activeVoter.name.split(' ')[0]}</span>
+                <span className="text-[10px] text-amber-300 font-mono">
+                  {activeVoter.hasVoted
+                    ? lang === 'en'
+                      ? 'Voted'
+                      : 'मतदान पूर्ण'
+                    : activeVoter.epicNumber}
+                </span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onSelectTab('services')}
+                className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-semibold rounded-md bg-emerald-700 hover:bg-emerald-600 text-white whitespace-nowrap cursor-pointer transition-colors"
+                title="Create your Voter ID via Form-6"
+              >
+                <UserCheck className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">
+                  {lang === 'en' ? 'Register Voter ID' : 'पंजीकरण करें'}
+                </span>
+                <span className="sm:hidden">{lang === 'en' ? 'Form-6' : 'फॉर्म-6'}</span>
+              </button>
+            )}
 
             <button
               type="button"
               onClick={onResetDemo}
-              title="Reset All Votes"
-              aria-label="Reset All Votes"
-              className="p-1.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-md transition-colors cursor-pointer shrink-0"
+              title="Reset Demo"
+              aria-label="Reset Demo"
+              className="inline-flex items-center gap-1 px-2 py-1.5 text-[11px] text-slate-300 hover:text-white hover:bg-slate-800 rounded-md border border-slate-700 transition-colors cursor-pointer shrink-0"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">{lang === 'en' ? 'Reset' : 'रीसेट'}</span>
             </button>
           </div>
         </div>

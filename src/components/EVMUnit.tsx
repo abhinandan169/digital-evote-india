@@ -106,19 +106,19 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
   return (
     <div className="max-w-6xl mx-auto space-y-5">
       {/* Top Bar */}
-      <div className="bg-[#0A192F] text-white p-4 rounded-xl border border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="flex items-start sm:items-center gap-3 min-w-0">
+      <div className="bg-[#0A192F] text-white p-4 rounded-xl border border-slate-700 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-full bg-emerald-500/20 border border-emerald-400 flex items-center justify-center shrink-0">
             <Shield className="w-5 h-5 text-emerald-400" />
           </div>
-          <div className="min-w-0">
-            <div className="text-sm font-bold flex flex-wrap items-center gap-2">
+          <div>
+            <div className="text-sm font-bold flex items-center gap-2">
               <span>{lang === 'en' ? 'PRIVATE VOTING BOOTH' : 'गोपनीय मतदान कक्ष'}</span>
               <span className="text-xs bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/40 font-mono">
                 {lang === 'en' ? 'MACHINE READY' : 'मशीन तैयार'}
               </span>
             </div>
-            <p className="text-xs text-slate-300 mt-0.5 break-words">
+            <p className="text-xs text-slate-300">
               {lang === 'en'
                 ? `Area: ${constituency.name} (${constituency.code}) · Voter: ${voter.name} (${voter.epicNumber})`
                 : `क्षेत्र: ${constituency.nameHi} (${constituency.code}) · मतदाता: ${voter.nameHi} (${voter.epicNumber})`}
@@ -126,7 +126,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-3 text-xs text-slate-300 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
           <button
             type="button"
             onClick={onCancel}
@@ -138,12 +138,12 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left: EVM Machine */}
-        <div className="lg:col-span-8 bg-[#E2E8F0] border-2 sm:border-4 border-slate-400 rounded-2xl p-2.5 sm:p-4 shadow-xl text-slate-900">
-          <div className="bg-slate-300 border-2 border-slate-400 rounded-lg p-2.5 sm:p-3 mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 shadow-inner">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981] border border-emerald-300 shrink-0" />
+        <div className="lg:col-span-8 bg-[#E2E8F0] border-4 border-slate-400 rounded-2xl p-4 shadow-xl text-slate-900">
+          <div className="bg-slate-300 border-2 border-slate-400 rounded-lg p-3 mb-4 flex items-center justify-between shadow-inner">
+            <div className="flex items-center gap-3">
+              <div className="w-3.5 h-3.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10B981] border border-emerald-300" />
               <div>
                 <div className="text-xs font-bold tracking-wider text-slate-800 font-mono">
                   EVM BALLOT UNIT (BU-01)
@@ -154,7 +154,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
               </div>
             </div>
 
-            <div className="text-left sm:text-right">
+            <div className="text-right">
               <div className="text-[11px] font-bold text-slate-800 uppercase">
                 {constituency.name} ({constituency.code})
               </div>
@@ -177,16 +177,16 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
               return (
                 <div
                   key={cand.id}
-                  className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-2 p-2.5 sm:p-3 transition-colors ${
+                  className={`flex items-center justify-between p-2.5 transition-colors ${
                     isSelected ? 'bg-amber-50' : 'hover:bg-slate-50'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0 sm:pr-2">
-                    <div className="w-6 h-6 sm:w-7 sm:h-7 rounded bg-slate-100 border border-slate-300 flex items-center justify-center font-bold font-mono text-xs sm:text-sm text-slate-800 shrink-0 tabular-nums">
+                  <div className="flex items-center gap-3 flex-1 min-w-0 pr-2">
+                    <div className="w-7 h-7 rounded bg-slate-100 border border-slate-300 flex items-center justify-center font-bold font-mono text-sm text-slate-800 shrink-0 tabular-nums">
                       {cand.serialNumber}
                     </div>
 
-                    <div className="w-9 h-9 sm:w-10 sm:h-10 rounded bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded bg-slate-100 border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
                       {cand.photoUrl ? (
                         <img
                           src={cand.photoUrl}
@@ -203,14 +203,14 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <div className="text-sm font-bold text-slate-900 leading-snug break-words">
-                        <span>{lang === 'en' ? cand.name : cand.nameHi}</span>
-                        <span className="text-xs text-slate-500 font-normal ml-1.5 inline-block">
+                      <div className="text-sm font-bold text-slate-900 truncate">
+                        {lang === 'en' ? cand.name : cand.nameHi}
+                        <span className="text-xs text-slate-500 font-normal ml-2">
                           ({lang === 'en' ? cand.nameHi : cand.name})
                         </span>
                       </div>
-                      <div className="text-xs text-slate-600 flex flex-wrap items-center gap-x-2 gap-y-0.5 mt-0.5">
-                        <span className="break-words">{lang === 'en' ? cand.party : cand.partyHi}</span>
+                      <div className="text-xs text-slate-600 truncate flex items-center gap-2">
+                        <span>{lang === 'en' ? cand.party : cand.partyHi}</span>
                         {!cand.id.includes('nota') && (
                           <button
                             type="button"
@@ -224,13 +224,13 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
                       </div>
                     </div>
 
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-white border border-slate-300 rounded p-1 flex items-center justify-center shrink-0 shadow-sm">
-                      <PartySymbol symbol={cand.partySymbol} className="w-8 h-8 sm:w-9 sm:h-9" />
+                    <div className="w-12 h-12 bg-white border border-slate-300 rounded p-1 flex items-center justify-center shrink-0 shadow-sm">
+                      <PartySymbol symbol={cand.partySymbol} className="w-9 h-9" />
                     </div>
                   </div>
 
                   {/* Red Light + Blue Button */}
-                  <div className="flex items-center justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 sm:border-l border-slate-200 sm:pl-3">
+                  <div className="flex items-center gap-3 shrink-0 pl-2 border-l border-slate-200">
                     <div className="text-slate-400 font-mono text-xs hidden sm:block">➔</div>
 
                     <div
@@ -246,7 +246,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
                       type="button"
                       onClick={() => handleVoteButtonClick(cand)}
                       disabled={!!activeLedId || vvpatPrinting}
-                      className="w-20 sm:w-16 h-9 sm:h-10 rounded-md bg-[#0066CC] hover:bg-[#0052A3] active:translate-y-0.5 text-white font-bold text-xs shadow-md border-b-4 border-[#003d7a] flex flex-col items-center justify-center transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="w-14 sm:w-16 h-10 rounded-md bg-[#0066CC] hover:bg-[#0052A3] active:translate-y-0.5 text-white font-bold text-xs shadow-md border-b-4 border-[#003d7a] flex flex-col items-center justify-center transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
                       title={`Vote for ${cand.name}`}
                     >
                       <span className="text-[11px] tracking-wide font-mono">VOTE</span>
@@ -258,7 +258,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
             })}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 font-mono">
+          <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 font-mono">
             <span>MACHINE ID: BU-2026-4910</span>
             <span>ONE PERSON · ONE VOTE</span>
           </div>
@@ -281,7 +281,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
               </span>
             </div>
 
-            <div className="relative w-full h-64 sm:h-72 bg-gradient-to-b from-slate-900 to-black rounded-lg border-2 border-slate-600 overflow-hidden shadow-inner flex flex-col items-center justify-center p-3">
+            <div className="relative w-full h-72 bg-gradient-to-b from-slate-900 to-black rounded-lg border-2 border-slate-600 overflow-hidden shadow-inner flex flex-col items-center justify-center p-3">
               <div className="absolute inset-0 bg-gradient-to-tr from-white/5 via-transparent to-transparent pointer-events-none" />
 
               {!vvpatPrinting && !vvpatSlipVisible && (
@@ -299,7 +299,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
               )}
 
               {vvpatSlipVisible && vvpatSlipData && (
-                <div className="w-full max-w-[224px] bg-[#FFFDF5] text-slate-900 rounded p-3 shadow-2xl border border-slate-300 font-mono animate-in slide-in-from-top duration-700 flex flex-col justify-between">
+                <div className="w-56 bg-[#FFFDF5] text-slate-900 rounded p-3 shadow-2xl border border-slate-300 font-mono animate-in slide-in-from-top duration-700 flex flex-col justify-between">
                   <div className="border-b border-dashed border-slate-400 pb-1.5 text-center">
                     <div className="text-[9px] font-bold uppercase tracking-wider text-slate-700">
                       PRINTED VOTE SLIP (VVPAT)
@@ -367,16 +367,16 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
 
       {/* Candidate Info Popup */}
       {inspectCandidate && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full max-h-[90vh] flex flex-col border border-slate-200 shadow-2xl overflow-hidden">
-            <div className="bg-[#0A192F] text-white p-4 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <FileText className="w-5 h-5 text-amber-400 shrink-0" />
-                <div className="min-w-0">
-                  <h4 className="text-sm font-bold truncate">
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden">
+            <div className="bg-[#0A192F] text-white p-4 flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <FileText className="w-5 h-5 text-amber-400" />
+                <div>
+                  <h4 className="text-sm font-bold">
                     {lang === 'en' ? 'Candidate Background & Details' : 'उम्मीदवार की जानकारी'}
                   </h4>
-                  <p className="text-[11px] text-slate-300 truncate">
+                  <p className="text-[11px] text-slate-300">
                     {lang === 'en' ? 'Official Candidate Information' : 'आधिकारिक उम्मीदवार विवरण'}
                   </p>
                 </div>
@@ -384,13 +384,13 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
               <button
                 type="button"
                 onClick={() => setInspectCandidate(null)}
-                className="text-slate-300 hover:text-white text-lg font-bold p-1 cursor-pointer shrink-0"
+                className="text-slate-300 hover:text-white text-lg font-bold p-1 cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-4 sm:p-5 space-y-4 text-xs overflow-y-auto">
+            <div className="p-5 space-y-4 text-xs">
               <div className="flex items-center gap-3 pb-3 border-b border-slate-200">
                 <div className="w-12 h-12 rounded bg-slate-100 overflow-hidden shrink-0 border border-slate-300 flex items-center justify-center">
                   {inspectCandidate.photoUrl && (
@@ -405,7 +405,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
                     />
                   )}
                 </div>
-                <div className="min-w-0">
+                <div>
                   <div className="font-bold text-sm text-slate-900">{inspectCandidate.name}</div>
                   <div className="text-slate-600">{inspectCandidate.party}</div>
                   <div className="text-slate-500 font-mono">
@@ -414,7 +414,7 @@ export const EVMUnit: React.FC<EVMUnitProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 <div className="p-2.5 bg-slate-50 rounded border border-slate-200">
                   <div className="text-[10px] text-slate-500 font-medium uppercase">
                     {lang === 'en' ? 'Age' : 'आयु'}

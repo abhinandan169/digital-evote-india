@@ -7,7 +7,6 @@ import { VoterServicesPortal } from './components/VoterServicesPortal';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ReceiptVerifier } from './components/ReceiptVerifier';
 import { SecurityLedger } from './components/SecurityLedger';
-import { VoterSelectModal } from './components/VoterSelectModal';
 import { DeveloperProfileModal } from './components/DeveloperProfileModal';
 import {
   CONSTITUENCIES,
@@ -15,6 +14,7 @@ import {
   INITIAL_VOTERS,
   INITIAL_POLLING_BOOTHS,
   INITIAL_GRIEVANCES,
+  getCandidatesForConstituency,
 } from './data/electionData';
 import {
   AppTab,
@@ -29,17 +29,41 @@ import {
   Voter,
 } from './types/election';
 import { computeMerkleRoot, GENESIS_BLOCK_HASH } from './utils/crypto';
+import { clearDocumentLocks } from './utils/documentValidation';
+import { evoteApi } from './utils/api';
 import fingerImg from './assets/images/india_evote_finger_1792680836976.jpg';
 import sealImg from './assets/images/vote_india_seal_1792680836206.jpg';
 import { Lock, Award, ArrowRight } from 'lucide-react';
+
+const ACTIVE_VOTER_STORAGE_KEY = 'evote_active_voter_v1';
+
+function loadSavedVoter(): Voter | null {
+  try {
+    const raw = localStorage.getItem(ACTIVE_VOTER_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Voter;
+    if (
+      parsed &&
+      parsed.id !== INITIAL_VOTERS[0].id &&
+      parsed.epicNumber &&
+      parsed.constituencyId
+    ) {
+      return parsed;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
   const [currentTab, setCurrentTab] = useState<AppTab>('booth');
   const [votingStage, setVotingStage] = useState<'auth' | 'evm' | 'receipt'>('auth');
-  const [voters, setVoters] = useState<Voter[]>(INITIAL_VOTERS);
-  const [activeVoter, setActiveVoter] = useState<Voter>(INITIAL_VOTERS[0]);
-  const [isVoterModalOpen, setIsVoterModalOpen] = useState(false);
+  const [hasCustomVoter, setHasCustomVoter] = useState<boolean>(() => Boolean(loadSavedVoter()));
+  const [activeVoter, setActiveVoter] = useState<Voter>(
+    () => loadSavedVoter() || { ...INITIAL_VOTERS[0] }
+  );
   const [isDeveloperModalOpen, setIsDeveloperModalOpen] = useState(false);
   const [verificationQueryId, setVerificationQueryId] = useState('');
 
@@ -79,16 +103,18 @@ export default function App() {
   } | null>(null);
 
   const currentConstituency =
-    CONSTITUENCIES.find((c) => c.id === activeVoter?.constituencyId) || CONSTITUENCIES[0];
-  const currentCandidates = CANDIDATES.filter((c) => c.constituencyId === currentConstituency.id);
+    CONSTITUENCIES.find((c) => c.id === activeVoter.constituencyId) || CONSTITUENCIES[0];
+  const currentCandidates = getCandidatesForConstituency(currentConstituency.id);
 
   // If the selected voter already voted, show their receipt screen directly
   useEffect(() => {
-    if (activeVoter?.hasVoted && activeVoter.receiptId) {
+    if (activeVoter?.hasVoted && activeVoter.receiptId && currentConstituency) {
       const existing = voteRecords.find((r) => r.receiptId === activeVoter.receiptId);
       if (existing) {
         const cand =
-          CANDIDATES.find((c) => c.id === existing.candidateId) || currentCandidates[0];
+          currentCandidates.find((c) => c.id === existing.candidateId) ||
+          CANDIDATES.find((c) => c.id === existing.candidateId) ||
+          currentCandidates[0];
         setLastReceipt({
           receiptId: existing.receiptId,
           timestamp: existing.timestamp,
@@ -103,6 +129,38 @@ export default function App() {
     }
     setVotingStage('auth');
   }, [activeVoter]);
+
+  // Keep user's own created voter saved locally in their browser
+  useEffect(() => {
+    if (!hasCustomVoter) return;
+    try {
+      localStorage.setItem(ACTIVE_VOTER_STORAGE_KEY, JSON.stringify(activeVoter));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [activeVoter, hasCustomVoter]);
+
+  // Connect to FastAPI backend when available (Vercel serverless or local uvicorn)
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const healthy = await evoteApi.checkHealth();
+      if (!healthy || !active) return;
+
+      const [remoteGrievances, remoteLogs, remoteBallots] = await Promise.all([
+        evoteApi.listGrievances(),
+        evoteApi.listAuditLogs(),
+        evoteApi.listPublicBallots(),
+      ]);
+      if (!active) return;
+      if (remoteGrievances && remoteGrievances.length > 0) setGrievances(remoteGrievances);
+      if (remoteLogs && remoteLogs.length > 0) setAuditLogs(remoteLogs);
+      if (remoteBallots && remoteBallots.length > 0) setVoteRecords(remoteBallots);
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const appendAuditLog = (
     eventType: AuditEventType,
@@ -124,6 +182,7 @@ export default function App() {
   };
 
   const handleAuthenticated = () => {
+    if (!activeVoter) return;
     appendAuditLog(
       'BIOMETRIC_PASS',
       activeVoter.name,
@@ -141,39 +200,49 @@ export default function App() {
     voteHash: string;
     vvpatSlipNumber: string;
   }) => {
-    const nextHeight = 1001 + voteRecords.length;
+    let finalReceipt = receipt;
+    let nextHeight = 1001 + voteRecords.length;
     const prevHash = voteRecords[0]?.voteHash || GENESIS_BLOCK_HASH;
-    const updatedHashes = [receipt.voteHash, ...voteRecords.map((r) => r.voteHash)];
-    const merkleRoot = await computeMerkleRoot(updatedHashes);
+    let merkleRoot = await computeMerkleRoot([receipt.voteHash, ...voteRecords.map((r) => r.voteHash)]);
 
-    // Mark voter as voted so they cannot vote twice
-    setVoters((prev) =>
-      prev.map((v) =>
-        v.id === activeVoter.id
-          ? {
-              ...v,
-              hasVoted: true,
-              votedAt: receipt.timestamp,
-              receiptId: receipt.receiptId,
-            }
-          : v
-      )
-    );
+    // Persist vote to FastAPI + SQL database when backend is live
+    const apiRes = await evoteApi.castBallot({
+      epic_number: activeVoter.epicNumber,
+      constituency_id: receipt.constituency.id,
+      constituency_name: receipt.constituency.name,
+      constituency_code: receipt.constituency.code,
+      candidate_id: receipt.candidate.id,
+      candidate_name: receipt.candidate.name,
+      booth_id: activeVoter.pollingStation || receipt.constituency.name,
+    });
+    if (apiRes.ok) {
+      finalReceipt = {
+        ...receipt,
+        receiptId: apiRes.data.receipt_id,
+        timestamp: apiRes.data.timestamp,
+        voteHash: apiRes.data.vote_hash,
+        vvpatSlipNumber: apiRes.data.vvpat_slip_number,
+      };
+      nextHeight = apiRes.data.block_height;
+      merkleRoot = apiRes.data.merkle_root || merkleRoot;
+    }
+
+    // Lock this single voter ID as voted so it cannot vote twice
     setActiveVoter((prev) => ({
       ...prev,
       hasVoted: true,
-      votedAt: receipt.timestamp,
-      receiptId: receipt.receiptId,
+      votedAt: finalReceipt.timestamp,
+      receiptId: finalReceipt.receiptId,
     }));
 
     const record: VoteRecord = {
-      receiptId: receipt.receiptId,
-      timestamp: receipt.timestamp,
-      constituencyId: receipt.constituency.id,
-      candidateId: receipt.candidate.id,
-      voteHash: receipt.voteHash,
-      vvpatSlipNumber: receipt.vvpatSlipNumber,
-      boothId: activeVoter.pollingStation,
+      receiptId: finalReceipt.receiptId,
+      timestamp: finalReceipt.timestamp,
+      constituencyId: finalReceipt.constituency.id,
+      candidateId: finalReceipt.candidate.id,
+      voteHash: finalReceipt.voteHash,
+      vvpatSlipNumber: finalReceipt.vvpatSlipNumber,
+      boothId: activeVoter.pollingStation || finalReceipt.constituency.name,
       verificationStatus: 'Secured & Counted',
       blockHeight: nextHeight,
       prevBlockHash: prevHash,
@@ -183,27 +252,28 @@ export default function App() {
 
     appendAuditLog(
       'VOTE_CAST',
-      `Voter (${receipt.voteHash.slice(0, 8)})`,
-      `Paper slip ${receipt.vvpatSlipNumber} printed and vote saved in ${receipt.constituency.name}.`,
-      receipt.voteHash.slice(0, 16)
+      `Voter (${finalReceipt.voteHash.slice(0, 8)})`,
+      `Paper slip ${finalReceipt.vvpatSlipNumber} printed and vote saved in ${finalReceipt.constituency.name}.`,
+      finalReceipt.voteHash.slice(0, 16)
     );
 
-    setLastReceipt(receipt);
+    setLastReceipt(finalReceipt);
     setVotingStage('receipt');
   };
 
-  const handleRegisterForm6Voter = (newVoter: Voter) => {
-    setVoters((prev) => [newVoter, ...prev]);
+  const handleRegisterVoter = (newVoter: Voter) => {
+    setHasCustomVoter(true);
+    setActiveVoter(newVoter);
+    setLastReceipt(null);
     appendAuditLog(
       'FORM6_ENROLLED',
-      'Registration Desk',
-      `New voter ${newVoter.name} (Age ${newVoter.age}) registered. Voter ID ${newVoter.epicNumber} created.`,
+      'Document Verification Desk',
+      `New 18+ voter ${newVoter.name} verified (Aadhaar, PAN, Mobile OTP). Single Voter ID ${newVoter.epicNumber} issued.`,
       newVoter.epicNumber.toLowerCase()
     );
   };
 
-  const handleSelectAndGoToBooth = (voter: Voter) => {
-    setActiveVoter(voter);
+  const handleGoToBooth = () => {
     setCurrentTab('booth');
   };
 
@@ -215,6 +285,24 @@ export default function App() {
       `Booth complaint ${grievance.trackingId} submitted under "${grievance.category}".`,
       grievance.trackingId.toLowerCase()
     );
+    void evoteApi.submitGrievance({
+      reporter_name: grievance.reporterName,
+      epic_number: grievance.epicNumber,
+      constituency_id: grievance.constituencyId,
+      booth_name: grievance.boothName,
+      category: grievance.category,
+      description: grievance.description,
+    }).then((res) => {
+      if (res.ok) {
+        setGrievances((prev) =>
+          prev.map((item) =>
+            item.id === grievance.id
+              ? { ...item, id: res.id, trackingId: res.trackingId }
+              : item
+          )
+        );
+      }
+    });
   };
 
   const handleResolveGrievance = (grievanceId: string, remark: string) => {
@@ -232,6 +320,7 @@ export default function App() {
       )
     );
     if (target) {
+      void evoteApi.resolveGrievance(target.trackingId, remark);
       appendAuditLog(
         'GRIEVANCE_UPDATE',
         'Election Officer',
@@ -277,31 +366,21 @@ export default function App() {
     );
   };
 
-  const handleNextVoter = () => {
-    const unvoted = voters.find((v) => !v.hasVoted && v.id !== activeVoter.id);
-    if (unvoted) {
-      setActiveVoter(unvoted);
-    } else {
-      setIsVoterModalOpen(true);
-    }
-    setVotingStage('auth');
-  };
-
   const handleResetDemo = () => {
-    setVoters(
-      INITIAL_VOTERS.map((v) => ({
-        ...v,
-        hasVoted: false,
-        votedAt: undefined,
-        receiptId: undefined,
-      }))
-    );
+    setHasCustomVoter(false);
     setActiveVoter({
       ...INITIAL_VOTERS[0],
       hasVoted: false,
       votedAt: undefined,
       receiptId: undefined,
     });
+    try {
+      localStorage.removeItem(ACTIVE_VOTER_STORAGE_KEY);
+    } catch {
+      // ignore
+    }
+    clearDocumentLocks();
+    void evoteApi.resetDemo();
     setVoteRecords([]);
     setLastReceipt(null);
     setPollStatus('LIVE');
@@ -319,14 +398,13 @@ export default function App() {
         currentTab={currentTab}
         onSelectTab={(tab) => {
           setCurrentTab(tab);
-          if (tab === 'booth' && activeVoter.hasVoted && lastReceipt) {
+          if (tab === 'booth' && activeVoter?.hasVoted && lastReceipt) {
             setVotingStage('receipt');
           }
         }}
         lang={lang}
         onToggleLang={() => setLang((l) => (l === 'en' ? 'hi' : 'en'))}
         activeVoter={activeVoter}
-        onOpenVoterModal={() => setIsVoterModalOpen(true)}
         onOpenDeveloperModal={() => setIsDeveloperModalOpen(true)}
         onResetDemo={handleResetDemo}
       />
@@ -361,15 +439,35 @@ export default function App() {
 
                     <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-slate-600 border-t border-slate-100">
                       <div>
-                        <span className="text-slate-400">Selected Voter: </span>
-                        <span className="font-semibold text-slate-800">{activeVoter.name}</span>
+                        <span className="text-slate-400">
+                          {lang === 'en' ? 'Selected Voter: ' : 'चयनित मतदाता: '}
+                        </span>
+                        <span className="font-semibold text-slate-800">
+                          {hasCustomVoter
+                            ? activeVoter.name
+                            : lang === 'en'
+                              ? 'Not set yet'
+                              : 'अभी सेट नहीं'}
+                        </span>
                       </div>
                       <span className="text-slate-300">·</span>
                       <div>
-                        <span className="text-slate-400">Voting Area: </span>
-                        <span className="font-semibold text-blue-900">
-                          {currentConstituency.name} ({currentConstituency.code})
+                        <span className="text-slate-400">
+                          {lang === 'en' ? 'Voting Area: ' : 'मतदान क्षेत्र: '}
                         </span>
+                        {hasCustomVoter ? (
+                          <span className="font-semibold text-blue-900">
+                            {currentConstituency.name} ({currentConstituency.code})
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setCurrentTab('services')}
+                            className="font-semibold text-blue-900 hover:underline cursor-pointer"
+                          >
+                            {lang === 'en' ? 'Set in Form-6' : 'फॉर्म-6 में चुनें'}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -439,7 +537,6 @@ export default function App() {
                     constituency={currentConstituency}
                     lang={lang}
                     onAuthenticated={handleAuthenticated}
-                    onSwitchVoter={() => setIsVoterModalOpen(true)}
                   />
                 )}
 
@@ -460,7 +557,7 @@ export default function App() {
                     voter={activeVoter}
                     lang={lang}
                     onNavigateToVerify={handleNavigateToVerify}
-                    onNextVoter={handleNextVoter}
+                    onDone={() => setCurrentTab('services')}
                   />
                 )}
 
@@ -470,7 +567,6 @@ export default function App() {
                     constituency={currentConstituency}
                     lang={lang}
                     onAuthenticated={handleAuthenticated}
-                    onSwitchVoter={() => setIsVoterModalOpen(true)}
                   />
                 )}
               </>
@@ -481,14 +577,13 @@ export default function App() {
         {/* Voter Services */}
         {currentTab === 'services' && (
           <VoterServicesPortal
-            voters={voters}
             constituencies={CONSTITUENCIES}
             candidates={CANDIDATES}
             grievances={grievances}
             activeVoter={activeVoter}
             lang={lang}
-            onRegisterVoter={handleRegisterForm6Voter}
-            onSelectAndGoToBooth={handleSelectAndGoToBooth}
+            onRegisterVoter={handleRegisterVoter}
+            onGoToBooth={handleGoToBooth}
             onSubmitGrievance={handleSubmitGrievance}
           />
         )}
@@ -525,29 +620,13 @@ export default function App() {
         {/* Security Check */}
         {currentTab === 'security' && (
           <SecurityLedger
-            voters={voters}
+            voters={[activeVoter]}
             voteRecords={voteRecords}
             lang={lang}
             onAppendAuditLog={appendAuditLog}
           />
         )}
       </main>
-
-      {/* Switch Voter Modal */}
-      {isVoterModalOpen && (
-        <VoterSelectModal
-          voters={voters}
-          activeVoter={activeVoter}
-          constituencies={CONSTITUENCIES}
-          lang={lang}
-          onSelectVoter={(voter) => {
-            setActiveVoter(voter);
-            setVotingStage('auth');
-          }}
-          onGoToRegistration={() => setCurrentTab('services')}
-          onClose={() => setIsVoterModalOpen(false)}
-        />
-      )}
 
       {/* About Project & Developer Modal */}
       {isDeveloperModalOpen && (

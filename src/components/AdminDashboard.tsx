@@ -10,6 +10,8 @@ import {
   Language,
 } from '../types/election';
 import { PartySymbol } from './PartySymbols';
+import { ALL_INDIA_STATES } from '../data/indiaConstituencies';
+import { getCandidatesForConstituency } from '../data/electionData';
 import {
   BarChart3,
   CheckCircle2,
@@ -54,17 +56,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onReconcileAllBooths,
   onResolveGrievance,
 }) => {
+  const initialConst =
+    constituencies.find((c) => c.id === 'pc_gautam_buddha_nagar') || constituencies[0];
   const [selectedConstId, setSelectedConstId] = useState<string>(
-    constituencies[0]?.id || 'pc_gautam_buddha_nagar'
+    initialConst?.id || 'pc_gautam_buddha_nagar'
+  );
+  const [selectedState, setSelectedState] = useState<string>(
+    initialConst?.state || 'Uttar Pradesh'
   );
   const [activeTab, setActiveTab] = useState<'counting' | 'vvpat' | 'grievances' | 'audit'>(
     'counting'
   );
   const [remarkDrafts, setRemarkDrafts] = useState<Record<string, string>>({});
 
+  const stateConstituencies = React.useMemo(
+    () => constituencies.filter((c) => c.state === selectedState),
+    [constituencies, selectedState]
+  );
+
   const selectedConstituency =
     constituencies.find((c) => c.id === selectedConstId) || constituencies[0];
-  const constituencyCandidates = candidates.filter((c) => c.constituencyId === selectedConstId);
+  const constituencyCandidates = React.useMemo(
+    () => getCandidatesForConstituency(selectedConstId),
+    [selectedConstId]
+  );
 
   const candidateVotesMap = React.useMemo(() => {
     const map: Record<string, number> = {};
@@ -305,27 +320,60 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
       {/* Tab 1: Vote Counting */}
       {activeTab === 'counting' && (
         <div className="space-y-6">
-          <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <Filter className="w-4 h-4 text-blue-600" />
-              <span>{lang === 'en' ? 'Select Voting Area:' : 'निर्वाचन क्षेत्र चुनें:'}</span>
+          <div className="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+            <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700">
+              <span className="flex items-center gap-2">
+                <Filter className="w-4 h-4 text-blue-600" />
+                <span>
+                  {lang === 'en'
+                    ? 'Select State / UT & Lok Sabha Constituency (543 Seats):'
+                    : 'राज्य / केंद्र शासित प्रदेश और लोकसभा क्षेत्र चुनें (543 सीटें):'}
+                </span>
+              </span>
+              <span className="font-mono text-[11px] text-slate-500">
+                {selectedConstituency.code} · {selectedConstituency.state}
+              </span>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {constituencies.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => setSelectedConstId(c.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-                    selectedConstId === c.id
-                      ? 'bg-[#0A2540] text-white'
-                      : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-                  }`}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  {lang === 'en' ? 'State / Union Territory (28 + 8)' : 'राज्य / केंद्र शासित प्रदेश'}
+                </label>
+                <select
+                  value={selectedState}
+                  onChange={(e) => {
+                    const nextState = e.target.value;
+                    setSelectedState(nextState);
+                    const firstInState = constituencies.find((c) => c.state === nextState);
+                    if (firstInState) setSelectedConstId(firstInState.id);
+                  }}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
                 >
-                  {c.name} ({c.code})
-                </button>
-              ))}
+                  {ALL_INDIA_STATES.map((st) => (
+                    <option key={st.state} value={st.state}>
+                      {st.state} ({st.seatCount} {st.seatCount === 1 ? 'Seat' : 'Seats'})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-slate-500 mb-1">
+                  {lang === 'en' ? 'Parliamentary Constituency' : 'लोकसभा निर्वाचन क्षेत्र'}
+                </label>
+                <select
+                  value={selectedConstId}
+                  onChange={(e) => setSelectedConstId(e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-900 focus:ring-2 focus:ring-blue-600 focus:outline-none"
+                >
+                  {stateConstituencies.map((c) => (
+                    <option key={c.id} value={c.id}>
+                      {c.code} — {c.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
             </div>
           </div>
 

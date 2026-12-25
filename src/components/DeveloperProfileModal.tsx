@@ -137,35 +137,39 @@ export const DeveloperProfileModal: React.FC<DeveloperProfileModalProps> = ({
                   <span>Core Voting System (Phase 1)</span>
                 </div>
                 <p className="text-slate-600 pl-6 leading-relaxed">
-                  3-step voter login (Voter ID + Aadhaar OTP + Live Camera Face Check), Electronic Voting Machine (EVM) with NOTA option, 7-second VVPAT paper slip preview, and digital vote receipt.
+                  3-step voter identity check (Voter ID + Aadhaar last 4 + dynamic 6-digit OTP with 60s expiry &amp; 3-attempt limit + 5-step Live Face &amp; Blink check), Electronic Voting Machine (EVM) with NOTA option, 7-second VVPAT paper slip preview, and printable PNG digital vote receipt.
                 </p>
               </div>
 
               <div className="p-4 space-y-2 bg-emerald-50/40">
                 <div className="font-bold text-slate-900 flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-blue-700 shrink-0" />
-                  <span>Voter Services, Results &amp; Security Modules (Phase 2)</span>
+                  <span>Voter Services, Security &amp; All-India Modules (Phase 2)</span>
                 </div>
                 <ul className="pl-6 space-y-1.5 text-slate-700 list-disc list-inside">
                   <li>
-                    <strong>Online New Voter Registration (Form-6):</strong> Anyone aged 18+ can register online, get an instant Digital Voter ID card, and vote right away.
+                    <strong>All-India 543 Lok Sabha Seats (28 States + 8 UTs):</strong> Cascading State and Constituency dropdowns across Form-6, Candidate Comparison, Complaints, and Results &amp; Admin.
                   </li>
                   <li>
-                    <strong>Compare Candidates:</strong> Voters can compare candidates&apos; age, education, assets, and promises before voting.
+                    <strong>Form-6 with 4-Pass Aadhaar &amp; PAN OCR:</strong> Validates official Verhoeff checksum &amp; Individual PAN format, scans uploaded cards/PDFs (adaptive binarization + digit-band OCR), and blocks resumes or mismatched documents.
                   </li>
                   <li>
-                    <strong>Polling Booth Complaints:</strong> Voters can report any booth problem and track when the election officer solves it.
+                    <strong>5-Step Guided Live Selfie &amp; Liveness Check:</strong> Enforces Center Hold → Turn Left → Turn Right → Blink Eyes → 2.2s Final Hold via MediaPipe FaceLandmarker and crops a 3:4 Voter ID portrait.
                   </li>
                   <li>
-                    <strong>EVM vs Paper Slip Match &amp; Result Declaration:</strong> Officer matches EVM electronic votes with VVPAT paper slips, stops voting, and declares the final winner.
+                    <strong>Printable PNG Voter ID Card &amp; Vote Receipt:</strong> Generates high-resolution PNG downloads directly in the browser so saving/printing works even inside embedded previews.
                   </li>
                   <li>
-                    <strong>Tamper Check &amp; Secret Vote Protection:</strong> Shows how SHA-256 catches any fake vote changes and stops anyone from voting twice.
+                    <strong>Compare Candidates &amp; Booth Complaints:</strong> Voters compare age, education, assets, and manifesto promises, report booth problems, and track officer replies.
+                  </li>
+                  <li>
+                    <strong>EVM vs Paper Slip Match, Tamper Check &amp; Secret Ballot:</strong> Matches EVM counts with VVPAT slips, declares final winners, verifies SHA-256 receipt integrity, and prevents double voting or duplicate Aadhaar/PAN registration.
                   </li>
                 </ul>
               </div>
             </div>
           </div>
+
         </div>
 
         {/* Footer */}

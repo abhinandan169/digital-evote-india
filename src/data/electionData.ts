@@ -6,8 +6,9 @@ import {
   rajendraSolankiPhoto,
   narendraModiPhoto,
 } from './imageAssets';
+import { buildAllIndiaConstituencies } from './indiaConstituencies';
 
-export const CONSTITUENCIES: Constituency[] = [
+const FEATURED_CONSTITUENCIES: Constituency[] = [
   {
     id: 'pc_gautam_buddha_nagar',
     code: 'PC-13',
@@ -81,6 +82,8 @@ export const CONSTITUENCIES: Constituency[] = [
     phase: 2,
   },
 ];
+
+export const CONSTITUENCIES: Constituency[] = buildAllIndiaConstituencies(FEATURED_CONSTITUENCIES);
 
 export const CANDIDATES: Candidate[] = [
   // Gautam Buddha Nagar PC-13
@@ -509,6 +512,96 @@ export const CANDIDATES: Candidate[] = [
     photoUrl: '',
   },
 ];
+
+/**
+ * Returns the featured candidates for the 6 flagship constituencies, or a
+ * deterministic national ballot (with NOTA) for any of the other 537 Lok Sabha seats
+ * so voting, EVM, comparison, and results work across all 28 States & 8 UTs.
+ */
+export function getCandidatesForConstituency(constituencyId: string): Candidate[] {
+  const featured = CANDIDATES.filter((c) => c.constituencyId === constituencyId);
+  if (featured.length > 0) return featured;
+
+  const constObj = CONSTITUENCIES.find((c) => c.id === constituencyId);
+  const label = constObj?.name || 'Constituency';
+  const shortTag = constObj?.code || 'PC';
+
+  return [
+    {
+      id: `cand_${constituencyId}_1`,
+      serialNumber: 1,
+      name: `NDA / BJP Candidate (${shortTag})`,
+      nameHi: `भाजपा / राजग उम्मीदवार (${label})`,
+      party: 'Bharatiya Janata Party (BJP)',
+      partyHi: 'भारतीय जनता पार्टी',
+      partySymbol: 'lotus',
+      symbolName: 'Lotus / कमल',
+      partyColor: '#E65100',
+      constituencyId,
+      age: 49,
+      education: 'Graduate (Sample Profile)',
+      declaredAssets: '₹ 4.2 Crore (Demo)',
+      criminalCases: 0,
+      manifestoHighlight: `Infrastructure upgrades, highway & rail connectivity, and local employment for ${label}.`,
+      photoUrl: '',
+    },
+    {
+      id: `cand_${constituencyId}_2`,
+      serialNumber: 2,
+      name: `INC / INDIA Candidate (${shortTag})`,
+      nameHi: `कांग्रेस उम्मीदवार (${label})`,
+      party: 'Indian National Congress (INC)',
+      partyHi: 'भारतीय राष्ट्रीय कांग्रेस',
+      partySymbol: 'hand',
+      symbolName: 'Hand / हाथ',
+      partyColor: '#007AFF',
+      constituencyId,
+      age: 46,
+      education: 'Post Graduate (Sample Profile)',
+      declaredAssets: '₹ 3.1 Crore (Demo)',
+      criminalCases: 0,
+      manifestoHighlight: `Public healthcare, youth skill guarantee, and farmer MSP support across ${label}.`,
+      photoUrl: '',
+    },
+    {
+      id: `cand_${constituencyId}_3`,
+      serialNumber: 3,
+      name: `Regional / Independent (${shortTag})`,
+      nameHi: `क्षेत्रीय / निर्दलीय (${label})`,
+      party: 'Regional / Independent Front',
+      partyHi: 'क्षेत्रीय / निर्दलीय',
+      partySymbol: 'rising_sun',
+      symbolName: 'Rising Sun / उगता सूरज',
+      partyColor: '#00897B',
+      constituencyId,
+      age: 42,
+      education: 'B.Tech / LL.B (Sample Profile)',
+      declaredAssets: '₹ 1.4 Crore (Demo)',
+      criminalCases: 0,
+      manifestoHighlight: `Clean drinking water, local school modernization, and transparent ward budgets in ${label}.`,
+      photoUrl: '',
+    },
+    {
+      id: `cand_${constituencyId}_nota`,
+      serialNumber: 4,
+      name: 'None of the Above (NOTA)',
+      nameHi: 'इनमें से कोई नहीं (नोटा)',
+      party: 'Constitutional Ballot Option',
+      partyHi: 'संवैधानिक विकल्प',
+      partySymbol: 'nota',
+      symbolName: 'NOTA / नोटा',
+      partyColor: '#546E7A',
+      constituencyId,
+      age: 0,
+      education: 'Right to Reject Under ECI Guidelines',
+      declaredAssets: 'N/A',
+      criminalCases: 0,
+      manifestoHighlight:
+        'Exercising democratic disapproval of all fielded candidates under Rule 49-O of the Conduct of Elections Rules.',
+      photoUrl: '',
+    },
+  ];
+}
 
 export const INITIAL_VOTERS: Voter[] = [
   {

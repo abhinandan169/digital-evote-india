@@ -153,11 +153,11 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
-      <div className="bg-[#0A192F] text-white p-4 sm:p-6 rounded-xl border border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="space-y-1.5 min-w-0">
+      <div className="bg-[#0A192F] text-white p-6 rounded-xl border border-slate-700 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-1.5">
           <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-6 h-6 text-amber-400 shrink-0" />
-            <h2 className="text-base sm:text-lg font-bold tracking-tight">
+            <ShieldCheck className="w-6 h-6 text-amber-400" />
+            <h2 className="text-lg font-bold tracking-tight">
               {lang === 'en' ? 'Vote Security & Tamper Check' : 'वोट सुरक्षा और छेड़छाड़ जांच'}
             </h2>
           </div>
@@ -171,7 +171,7 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
         <button
           type="button"
           onClick={handleRestoreLedger}
-          className="flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span>{lang === 'en' ? 'Fix & Match All Servers' : 'सभी सर्वर ठीक करें'}</span>
@@ -237,7 +237,7 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[660px] text-left text-xs">
+          <table className="w-full text-left text-xs">
             <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th className="py-2.5 px-4 font-mono">Server Name</th>
@@ -302,9 +302,9 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
       {/* Section 2: SHA-256 Tester + Voter Privacy Table */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Left: What is SHA-256 Live Tester */}
-        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <KeyRound className="w-4 h-4 text-blue-700 shrink-0" />
+            <KeyRound className="w-4 h-4 text-blue-700" />
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 2. How SHA-256 Secret Code Works (Try Live)
@@ -344,9 +344,9 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
         </div>
 
         {/* Right: One-Vote Lock & Secret Vote Privacy */}
-        <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 space-y-4 min-w-0">
+        <div className="bg-white rounded-xl border border-slate-200 p-5 space-y-4">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-            <UserCheck className="w-4 h-4 text-emerald-700 shrink-0" />
+            <UserCheck className="w-4 h-4 text-emerald-700" />
             <div>
               <h3 className="text-sm font-bold text-slate-900">
                 3. One-Person-One-Vote &amp; Secret Vote Privacy
@@ -357,8 +357,8 @@ export const SecurityLedger: React.FC<SecurityLedgerProps> = ({
             </div>
           </div>
 
-          <div className="border border-slate-200 rounded-lg overflow-x-auto">
-            <table className="w-full min-w-[480px] text-left text-xs">
+          <div className="border border-slate-200 rounded-lg overflow-hidden">
+            <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
                 <tr>
                   <th className="py-2 px-3">Voter Name</th>

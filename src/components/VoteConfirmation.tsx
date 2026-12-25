@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Candidate, Constituency, Voter } from '../types/election';
 import confetti from 'canvas-confetti';
-import { ShieldCheck, Printer, CheckCircle, Copy, ExternalLink } from 'lucide-react';
+import { ShieldCheck, Printer, CheckCircle, Copy, ExternalLink, Download, Check } from 'lucide-react';
+import { downloadVoteReceiptPng } from '../utils/printExport';
 import sealImg from '../assets/images/vote_india_seal_1792680836206.jpg';
 
 interface VoteConfirmationProps {
@@ -16,7 +17,7 @@ interface VoteConfirmationProps {
   voter: Voter;
   lang: 'en' | 'hi';
   onNavigateToVerify: (receiptId: string) => void;
-  onNextVoter: () => void;
+  onDone: () => void;
 }
 
 export const VoteConfirmation: React.FC<VoteConfirmationProps> = ({
@@ -24,9 +25,11 @@ export const VoteConfirmation: React.FC<VoteConfirmationProps> = ({
   voter,
   lang,
   onNavigateToVerify,
-  onNextVoter,
+  onDone,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [downloaded, setDownloaded] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     try {
@@ -45,6 +48,26 @@ export const VoteConfirmation: React.FC<VoteConfirmationProps> = ({
     navigator.clipboard.writeText(receipt.voteHash);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const handleDownloadReceipt = async () => {
+    setSaving(true);
+    try {
+      const ok = await downloadVoteReceiptPng({
+        receiptId: receipt.receiptId,
+        timestamp: receipt.timestamp,
+        constituency: receipt.constituency,
+        voteHash: receipt.voteHash,
+        vvpatSlipNumber: receipt.vvpatSlipNumber,
+        voter,
+      });
+      if (ok) {
+        setDownloaded(true);
+        setTimeout(() => setDownloaded(false), 2500);
+      }
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -178,14 +201,44 @@ export const VoteConfirmation: React.FC<VoteConfirmationProps> = ({
 
       {/* Action Buttons */}
       <div className="flex flex-col sm:flex-row flex-wrap gap-2.5 sm:gap-3 justify-between">
-        <button
-          type="button"
-          onClick={() => window.print()}
-          className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
-        >
-          <Printer className="w-4 h-4 text-slate-600" />
-          <span>{lang === 'en' ? 'Print Receipt' : 'रसीद प्रिंट करें'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => void handleDownloadReceipt()}
+            className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg transition-colors cursor-pointer disabled:opacity-60"
+          >
+            {downloaded ? (
+              <Check className="w-4 h-4 text-emerald-700" />
+            ) : (
+              <Download className="w-4 h-4 text-slate-700" />
+            )}
+            <span>
+              {downloaded
+                ? lang === 'en'
+                  ? 'Saved Receipt (PNG)'
+                  : 'रसीद सेव हो गई'
+                : saving
+                  ? lang === 'en'
+                    ? 'Saving...'
+                    : 'सेव हो रहा है...'
+                  : lang === 'en'
+                    ? 'Download / Print Receipt'
+                    : 'रसीद डाउनलोड / प्रिंट करें'}
+            </span>
+          </button>
+
+          {typeof window !== 'undefined' && window.self === window.top && (
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+            >
+              <Printer className="w-4 h-4 text-slate-600" />
+              <span>{lang === 'en' ? 'Print' : 'प्रिंट'}</span>
+            </button>
+          )}
+        </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
           <button
@@ -199,10 +252,10 @@ export const VoteConfirmation: React.FC<VoteConfirmationProps> = ({
 
           <button
             type="button"
-            onClick={onNextVoter}
+            onClick={onDone}
             className="flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 bg-[#0A2540] hover:bg-[#123963] text-white text-xs font-semibold rounded-lg transition-colors shadow-sm cursor-pointer"
           >
-            <span>{lang === 'en' ? 'Vote as Next Voter' : 'अगले मतदाता से वोट करें'}</span>
+            <span>{lang === 'en' ? 'View My Voter Card' : 'मेरा वोटर कार्ड देखें'}</span>
           </button>
         </div>
       </div>

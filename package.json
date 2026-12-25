@@ -2,7 +2,7 @@
   "name": "digital-evote-india",
   "private": true,
   "version": "1.0.0",
-  "author": "Abhinandan Kumar <abhinandan1450@gmail.com>",
+  "author": "Abhinandan Kumar <abhi.mybusiness8@gmail.com>",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",

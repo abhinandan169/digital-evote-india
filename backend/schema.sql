@@ -2,7 +2,7 @@
 -- Project: Digital e-Vote Online Indian Voting System
 -- Developer: Abhinandan Kumar (BCA Final Year Student, 2024-2027)
 -- Institution: GL Bajaj Institute of Technology & Management
--- Email: abhinandan1450@gmail.com
+-- Email: abhi.mybusiness8@gmail.com
 -- Relational Database Schema (SQL / PostgreSQL / SQLite / MySQL)
 -- ====================================================================
 

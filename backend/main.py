@@ -16,6 +16,7 @@ from .models import (
     AuditLogModel,
 )
 from .routes.voting import router as voting_router, GENESIS_ROOT
+from .admin_panel import admin_router
 
 # Initialize SQL Database tables automatically
 Base.metadata.create_all(bind=engine)
@@ -255,6 +256,7 @@ app.add_middleware(
 )
 
 app.include_router(voting_router)
+app.include_router(admin_router)
 
 
 @app.get("/")
@@ -270,6 +272,7 @@ def root():
         },
         "status": "RUNNING",
         "docs_url": "/docs",
+        "admin_console_url": "/api/admin",
     }
 
 
